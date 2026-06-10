@@ -24,7 +24,7 @@ class RecipeIngredientRequest extends FormRequest
     {
         return [
             "ingredient_category"=>"required",
-            "quantity"=>"required|min:2",
+            "quantity"=>"required",
         ];
     }
 }

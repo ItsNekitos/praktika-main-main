@@ -32,8 +32,7 @@
                                 <h4>Категория</h4>
                                 <div class="pickcheck">
                                     <div v-for="category in categories" class="check">
-                                        <input v-model="checkedCategories" :value="category.id" type="checkbox"
-                                            :id="category.id" />
+                                        <input v-model="checkedCategories" :value="category.id" type="checkbox" :id="category.id" />
                                         <label :for="category.id"> {{ category.name }} </label>
                                     </div>
                                 </div>
@@ -42,18 +41,15 @@
                                 <h4>Время</h4>
                                 <div class="pickcheck">
                                     <div class="check">
-                                        <input v-model="checkedTime" value="[0, 30]" type="radio" name="btnradios"
-                                            id="btnradio1" />
+                                        <input v-model="checkedTime" value="[0, 30]" type="radio" name="btnradios" id="btnradio1" />
                                         <label for="btnradio1">до 30 мин</label>
                                     </div>
                                     <div class="check">
-                                        <input v-model="checkedTime" value="[30, 60]" type="radio" name="btnradios"
-                                            id="btnradio2" />
+                                        <input v-model="checkedTime" value="[30, 60]" type="radio" name="btnradios" id="btnradio2" />
                                         <label for="btnradio2">30-60 мин</label>
                                     </div>
                                     <div class="check">
-                                        <input v-model="checkedTime" value="[60, 6100]" type="radio" name="btnradios"
-                                            id="btnradio3" />
+                                        <input v-model="checkedTime" value="[60, 6100]" type="radio" name="btnradios" id="btnradio3" />
                                         <label for="btnradio3">более 60 мин</label>
                                     </div>
                                 </div>
@@ -62,18 +58,15 @@
                                 <h4>Сложность</h4>
                                 <div class="pickcheck">
                                     <div class="check">
-                                        <input v-model="checkedDif" value="Легко" type="radio" name="btnradio"
-                                            id="btnradio4" />
+                                        <input v-model="checkedDif" value="Легко" type="radio" name="btnradio" id="btnradio4" />
                                         <label for="btnradio4">Легко</label>
                                     </div>
                                     <div class="check">
-                                        <input v-model="checkedDif" value="Средне" type="radio" name="btnradio"
-                                            id="btnradio5" />
+                                        <input v-model="checkedDif" value="Средне" type="radio" name="btnradio" id="btnradio5" />
                                         <label for="btnradio5">Средне</label>
                                     </div>
                                     <div class="check">
-                                        <input v-model="checkedDif" value="Сложно" type="radio" name="btnradio"
-                                            id="btnradio6" />
+                                        <input v-model="checkedDif" value="Сложно" type="radio" name="btnradio" id="btnradio6" />
                                         <label for="btnradio6">Сложно</label>
                                     </div>
                                 </div>
@@ -84,19 +77,16 @@
                         </div>
                     </section>
                 </section>
-                <div id="recipeslist">
-                    <div id="recipescards">
-                        <template v-for="recipe in recipes.data">
-                            <RecipeListComponent :recipe="recipe" :changePage="changePage" :PUBLIC="PUBLIC"
-                                :server="server" :isUser="isUser" />
-                        </template>
-                    </div>
-                    <!-- Pagination -->
-                    <div id="pagination" class="greyborder" style="display: flex; align-items: center; justify-content: center;">
-                        <a v-if="page > 1" href="#" @click.prevent="recipesHome(page - 1)"><<< Предыдущая страница</a>
-                        <a v-if="page < last_page" href="#" @click.prevent="recipesHome(page + 1)">Следущая страница >>></a>
-                    </div>
-                </div>
+                <RecipeListComponent
+                    :recipes="recipes"
+                    :changePage="changePage"
+                    :PUBLIC="PUBLIC"
+                    :server="server"
+                    :isUser="isUser"
+                    :recipesHome="recipesHome"
+                    :page="page"
+                    :last_page="last_page"
+                />
             </div>
         </div>
         <div class="sidediv"></div>
@@ -180,8 +170,12 @@ export default {
             this.recipesHome();
         },
         filterOn() {
-            this.isfilter = true;
-            this.recipesHome();
+            if (this.isUser) {
+                this.isfilter = true;
+                this.recipesHome();
+            } else {
+                alert('Зарегистрируйтесь что бы использовать фильтры');
+            }
         },
     },
 };
