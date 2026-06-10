@@ -1,0 +1,31 @@
+.adminpanel{
+	width: 70%;
+	display: flex;
+	flex-direction: column;
+	margin: 25px;
+	padding: 10px;
+}
+.adminpanel button{
+	width: 40%;
+	height: 40px;
+}
+.adminpanel input{
+	margin-top: 10px;
+}
+.adminpanel select{
+	width: 40%;
+	height: 35px;
+	border-radius: 5px;
+}
+#stepeditblock{
+	display: flex;
+	flex-direction: column;
+}
+#addsteps{
+	display: flex;
+	flex-direction: column;
+}
+#editsteps{
+	display: flex;
+	flex-direction: column;
+}
